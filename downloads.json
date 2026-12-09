@@ -17,24 +17,49 @@
           "description": "Use Keygen and use Readme",
           "url": "files/ida94.torrent",
           "size": ""
-        }
+        },
+        {
+          "name": "IDA Pro 9.3",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida93.torrent",
+          "size": ""
+        },
+        {
+          "name": "IDA Pro 9.2",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida92.torrent",
+          "size": ""
+        },
+        {
+          "name": "IDA Pro 9.1",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida91.torrent",
+          "size": ""
+        },
+        {
+          "name": "IDA Pro 9.0",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida90.torrent",
+          "size": ""
+        },
+        {
+          "name": "IDA Pro 8.3",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida83.torrent",
+          "size": ""
+        },
+        {
+          "name": "IDA Pro 7.7",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida77.torrent",
+          "size": ""
+        },
+        
       ]
     },
     {
       "name": "Documents",
-      "files": [
-        {
-          "name": "User Guide",
-          "description": "PDF manual",
-          "url": "files/user-guide.pdf",
-          "size": "2 MB"
-        },
-        {
-          "name": "External Example",
-          "description": "Links can also point to other sites, like GitHub Releases",
-          "url": "https://github.com/your-name/your-repo/releases/latest"
-        }
-      ]
+      "files": []
     }
   ]
 }
