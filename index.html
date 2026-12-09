@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Downloads</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1d2129;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --card: #181b21;
+        --text: #e8eaed;
+        --muted: #9aa0a6;
+        --border: #2a2e36;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px; }
+    header { margin-bottom: 32px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; }
+    .subtitle { margin: 0; color: var(--muted); }
+    section { margin-bottom: 36px; }
+    h2 { font-size: 1.15rem; margin: 0 0 4px; }
+    .section-desc { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .file {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .file-info { min-width: 0; }
+    .file-name { font-weight: 600; }
+    .file-meta { color: var(--muted); font-size: 0.9rem; }
+    .btn {
+      flex-shrink: 0;
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 9px 18px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .message { color: var(--muted); }
+    @media (max-width: 520px) {
+      .file { flex-direction: column; align-items: stretch; }
+      .btn { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="title">Downloads</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </header>
+    <div id="content"><p class="message">Loading…</p></div>
+  </main>
+
+  <script>
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function isExternal(url) {
+      return /^https?:\/\//i.test(url);
+    }
+
+    function renderFile(file) {
+      const row = el("div", "file");
+      const info = el("div", "file-info");
+      info.appendChild(el("div", "file-name", file.name));
+
+      const meta = [file.description, file.size].filter(Boolean).join(" · ");
+      if (meta) info.appendChild(el("div", "file-meta", meta));
+
+      const btn = el("a", "btn", file.button || "Download");
+      btn.href = file.url;
+      if (isExternal(file.url)) {
+        btn.target = "_blank";
+        btn.rel = "noopener";
+      } else {
+        btn.setAttribute("download", "");
+      }
+
+      row.append(info, btn);
+      return row;
+    }
+
+    async function load() {
+      const content = document.getElementById("content");
+      try {
+        const res = await fetch("downloads.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (data.title) {
+          document.getElementById("title").textContent = data.title;
+          document.title = data.title;
+        }
+        document.getElementById("subtitle").textContent = data.subtitle || "";
+
+        content.innerHTML = "";
+        (data.sections || []).forEach(sec => {
+          const section = el("section");
+          section.appendChild(el("h2", "", sec.name));
+          if (sec.description) section.appendChild(el("p", "section-desc", sec.description));
+          const files = sec.files || [];
+          if (files.length === 0) {
+            section.appendChild(el("p", "message", "No files yet."));
+          }
+          files.forEach(f => section.appendChild(renderFile(f)));
+          content.appendChild(section);
+        });
+      } catch (err) {
+        content.innerHTML = "";
+        content.appendChild(el("p", "message",
+          "Could not load downloads.json (" + err.message + "). " +
+          "If you opened this file directly, run it from a web server or GitHub Pages instead."));
+      }
+    }
+
+    load();
+  </script>
+</body>
+</html>

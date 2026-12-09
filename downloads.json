@@ -1,0 +1,40 @@
+{
+  "title": "Downloads",
+  "subtitle": "Grab the latest files below.",
+  "sections": [
+    {
+      "name": "Apps",
+      "description": "Installers and builds.",
+      "files": [
+        {
+          "name": "My App for Windows",
+          "description": "Version 1.0 installer",
+          "url": "files/my-app-setup.exe",
+          "size": "24 MB"
+        },
+        {
+          "name": "My App for Android",
+          "description": "Version 1.0 APK",
+          "url": "files/my-app.apk",
+          "size": "18 MB"
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "files": [
+        {
+          "name": "User Guide",
+          "description": "PDF manual",
+          "url": "files/user-guide.pdf",
+          "size": "2 MB"
+        },
+        {
+          "name": "External Example",
+          "description": "Links can also point to other sites, like GitHub Releases",
+          "url": "https://github.com/your-name/your-repo/releases/latest"
+        }
+      ]
+    }
+  ]
+}
