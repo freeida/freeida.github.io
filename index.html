@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IDAFREE: IDAPRO downloads (will update in the future)</title>
+  <title>IDAFREE: ida pro reuploads (will upload in future, I did not make these or any files inside)</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -68,6 +68,14 @@
     }
     .btn:hover { background: var(--accent-hover); }
     .message { color: var(--muted); }
+    .legal {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
     @media (max-width: 520px) {
       .file { flex-direction: column; align-items: stretch; }
       .btn { text-align: center; }
@@ -81,6 +89,13 @@
       <p class="subtitle" id="subtitle"></p>
     </header>
     <div id="content"><p class="message">Loading…</p></div>
+    <footer class="legal" id="legal">
+      &copy; <span id="year"></span> This website is provided for informational and educational purposes only. 
+      We do not host, store, or claim ownership of any copyrighted material available through third-party links.
+      All content and trademarks belong to their respective owners.
+      Users are responsible for ensuring that their access and use of linked materials comply with applicable copyright laws. 
+      We do not condone or encourage copyright infringement and recommend you contact us using a GitHub Issue ticket.
+    </footer>
   </main>
 
   <script>
@@ -128,7 +143,6 @@
           document.title = data.title;
         }
         document.getElementById("subtitle").textContent = data.subtitle || "";
-
         content.innerHTML = "";
         (data.sections || []).forEach(sec => {
           const section = el("section");
@@ -149,6 +163,7 @@
       }
     }
 
+    document.getElementById("year").textContent = new Date().getFullYear();
     load();
   </script>
 </body>
