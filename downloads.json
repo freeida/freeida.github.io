@@ -1,6 +1,7 @@
+
 {
   "title": "IDAFREE Downloads:",
-  "subtitle": "ida pro reuploads (will update in the future, I did not make these or any files inside)",
+  "subtitle": "IDA Pro reuploads (will update in the future; I did not make these or any files inside)",
   "sections": [
     {
       "name": "Torrents",
@@ -55,7 +56,10 @@
           "size": ""
         }
       ]
-      "name": "IDA assist",
+    },
+    {
+      "name": "IDA Assist",
+      "description": "IDA Assist releases.",
       "files": [
         {
           "name": "IDA Assist 1.2.0",
