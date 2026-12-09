@@ -3,20 +3,20 @@
   "subtitle": "Grab the latest files below.",
   "sections": [
     {
-      "name": "Apps",
+      "name": "Torrents",
       "description": "Installers and builds.",
       "files": [
         {
-          "name": "My App for Windows",
-          "description": "Version 1.0 installer",
-          "url": "files/my-app-setup.exe",
-          "size": "24 MB"
+          "name": IDA Pro 9.5",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida95.torrent",
+          "size": ""
         },
         {
-          "name": "My App for Android",
-          "description": "Version 1.0 APK",
-          "url": "files/my-app.apk",
-          "size": "18 MB"
+          "name": "IDA Pro 9.4",
+          "description": "Use Keygen and use Readme",
+          "url": "files/ida94.torrent",
+          "size": ""
         }
       ]
     },
